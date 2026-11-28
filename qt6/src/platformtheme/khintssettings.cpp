@@ -431,11 +431,10 @@ void KHintsSettings::loadPalettes()
     qDeleteAll(m_palettes);
     m_palettes.clear();
 
-    if (mUsePortal && mKdeGlobalsPortal.contains(QStringLiteral("org.kde.kdeglobals.Colors:View"))) {
-        // Construct a temporary KConfig file containing color setting so we can create a KColorScheme from it
-        QTemporaryFile file;
-        file.open();
-
+    // Construct a temporary KConfig file containing color setting so we can create a KColorScheme from it.
+    // Without the file, an empty name would open the application's own config.
+    QTemporaryFile file;
+    if (mUsePortal && mKdeGlobalsPortal.contains(QStringLiteral("org.kde.kdeglobals.Colors:View")) && file.open()) {
         KSharedConfigPtr tempConfig = KSharedConfig::openConfig(file.fileName(), KConfig::SimpleConfig);
         for (auto groupIt = mKdeGlobalsPortal.constBegin(); groupIt != mKdeGlobalsPortal.constEnd(); ++groupIt) {
             if (groupIt.key().startsWith(QStringLiteral("org.kde.kdeglobals.Colors:"))) {
