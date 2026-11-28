@@ -134,7 +134,7 @@ private Q_SLOTS:
     {
         QTemporaryFile tempFile(m_tempDir.path() + "/kfiledialogtest_XXXXXX");
         tempFile.setAutoRemove(true);
-        tempFile.open();
+        QVERIFY(tempFile.open());
         QString tempName = tempFile.fileName();
         QUrl url = QUrl::fromLocalFile(tempName);
         int idx = tempName.lastIndexOf('/');
@@ -152,7 +152,7 @@ private Q_SLOTS:
     {
         QObject lambdaGuard;
         QTemporaryFile tempFile(m_tempDir.path() + "/kfiledialogtest_XXXXXX");
-        tempFile.open();
+        QVERIFY(tempFile.open());
         const QString tempName = tempFile.fileName();
         const QUrl url = QUrl::fromLocalFile(tempName);
 
@@ -267,18 +267,16 @@ private Q_SLOTS:
     {
         QTest::addColumn<QFileDialog::FileMode>("qtFileMode");
         QTest::addColumn<KFile::Modes>("kdeFileMode");
-        QTest::addColumn<bool>("usingDirDialog");
-        QTest::newRow("anyfile") << QFileDialog::AnyFile << KFile::Modes(KFile::File) << false;
-        QTest::newRow("existingfile") << QFileDialog::ExistingFile << KFile::Modes(KFile::File | KFile::ExistingOnly) << false;
-        QTest::newRow("directory") << QFileDialog::Directory << KFile::Modes(KFile::Directory | KFile::ExistingOnly) << true;
-        QTest::newRow("existingfiles") << QFileDialog::ExistingFiles << KFile::Modes(KFile::Files | KFile::ExistingOnly) << false;
+        QTest::newRow("anyfile") << QFileDialog::AnyFile << KFile::Modes(KFile::File);
+        QTest::newRow("existingfile") << QFileDialog::ExistingFile << KFile::Modes(KFile::File | KFile::ExistingOnly);
+        QTest::newRow("directory") << QFileDialog::Directory << KFile::Modes(KFile::Directory | KFile::ExistingOnly);
+        QTest::newRow("existingfiles") << QFileDialog::ExistingFiles << KFile::Modes(KFile::Files | KFile::ExistingOnly);
     }
 
     void testSetFileMode()
     {
         QFETCH(QFileDialog::FileMode, qtFileMode);
         QFETCH(KFile::Modes, kdeFileMode);
-        QFETCH(bool, usingDirDialog);
         QFileDialog dialog;
         dialog.setFileMode(qtFileMode);
         dialog.show();
@@ -305,7 +303,7 @@ private Q_SLOTS:
 
         QTemporaryFile tempFile(m_tempDir.path() + "/kfiledialogtest_XXXXXX");
         tempFile.setAutoRemove(true);
-        tempFile.open();
+        QVERIFY(tempFile.open());
         QString tempName = tempFile.fileName();
         tempFile.close();
         int idx = tempName.lastIndexOf('/');
