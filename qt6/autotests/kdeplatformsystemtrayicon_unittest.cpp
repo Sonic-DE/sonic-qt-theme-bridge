@@ -17,6 +17,7 @@ private Q_SLOTS:
     // test for BUG 365105
     void testMenuRecreate();
     void testAddActionAfterMenuRecreate();
+    void testVisibleDoesNotOpenMenu();
 };
 
 void KDEPlatformSystemTrayIcon_UnitTest::testMenuRecreate()
@@ -85,6 +86,34 @@ void KDEPlatformSystemTrayIcon_UnitTest::testAddActionAfterMenuRecreate()
     QCOMPARE(recreatedMenu->actions().first()->text(), "testAction1");
     QCOMPARE(recreatedMenu->actions().last()->text(), "testAction2");
     QCOMPARE(menuDestroyedSpy.count(), 1);
+}
+
+// QPlatformMenu::setVisible() is whether the menu shows as an entry; only the tray host opens it
+void KDEPlatformSystemTrayIcon_UnitTest::testVisibleDoesNotOpenMenu()
+{
+    KDEPlatformSystemTrayIcon* kpsti = new KDEPlatformSystemTrayIcon();
+    kpsti->init();
+    SystemTrayMenu* ourMenu = qobject_cast<SystemTrayMenu*>(kpsti->createMenu());
+    ourMenu->setVisible(true);
+    kpsti->updateMenu(ourMenu);
+    QVERIFY(!ourMenu->menu()->isVisible());
+    QVERIFY(ourMenu->menu()->menuAction()->isVisible());
+
+    ourMenu->setVisible(false);
+    QVERIFY(!ourMenu->menu()->menuAction()->isVisible());
+    ourMenu->setVisible(true);
+    QVERIFY(!ourMenu->menu()->isVisible());
+
+    // hide and show the icon: the new menu gets the stored state
+    kpsti->cleanup();
+    kpsti->init();
+    kpsti->updateMenu(ourMenu);
+    QVERIFY(!ourMenu->menu()->isVisible());
+    QVERIFY(ourMenu->menu()->menuAction()->isVisible());
+
+    kpsti->cleanup();
+    delete kpsti;
+    delete ourMenu;
 }
 
 QTEST_MAIN(KDEPlatformSystemTrayIcon_UnitTest)

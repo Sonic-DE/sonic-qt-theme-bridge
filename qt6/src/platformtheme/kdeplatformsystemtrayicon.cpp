@@ -119,8 +119,9 @@ void SystemTrayMenu::setText(const QString &text)
 void SystemTrayMenu::setVisible(bool visible)
 {
     m_visible = visible;
+    // Whether the menu shows as an entry, not whether it is open
     if (m_menu) {
-        m_menu->setVisible(visible);
+        m_menu->menuAction()->setVisible(visible);
     }
 }
 
@@ -167,7 +168,7 @@ void SystemTrayMenu::createMenu()
         m_menu->setEnabled(m_enabled.toBool());
     }
     if (!m_visible.isNull()) {
-        m_menu->setVisible(m_visible.toBool());
+        m_menu->menuAction()->setVisible(m_visible.toBool());
     }
     if (!m_separatorsCollapsible.isNull()) {
         m_menu->setSeparatorsCollapsible(m_separatorsCollapsible.toBool());
