@@ -26,6 +26,8 @@ macro(FRAMEWORKINTEGRATION_TESTS _testname)
     add_executable(${_testname}6 ${_testname}.cpp ${ARGN})
     set_target_properties(${_testname}6 PROPERTIES COMPILE_FLAGS "-DUNIT_TEST")
     add_test(NAME frameworkintegration-${_testname}6 COMMAND ${_testname}6)
+    # The tests share QStandardPaths' test-mode config (kdeglobals), so they can't run in parallel.
+    set_tests_properties(frameworkintegration-${_testname}6 PROPERTIES RESOURCE_LOCK qttest-config)
     ecm_mark_as_test(${_testname}6)
     ecm_mark_nongui_executable(${_testname}6)
     target_include_directories(${_testname}6 PRIVATE ${CMAKE_BINARY_DIR}/qt6/src/platformtheme)
