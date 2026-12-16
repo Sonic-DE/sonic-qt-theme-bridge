@@ -35,12 +35,15 @@
 #include <KIO/Global>
 #include <KLocalizedString>
 #include <KStandardGuiItem>
-#include <KWindowSystem>
 #include <kiconengine.h>
 #include <kiconloader.h>
 #include <kstandardshortcut.h>
 
 #include "qxdgdesktopportalfiledialog_p.h"
+
+#if HAVE_X11
+#include <private/qtx11extras_p.h>
+#endif
 
 #include <KCountryFlagEmojiIconEngine>
 
@@ -51,7 +54,8 @@ KdePlatformTheme::KdePlatformTheme()
     loadSettings();
 
 #if HAVE_X11
-    if (KWindowSystem::isPlatformX11()) {
+    // KWindowSystem::isPlatformX11() is always true in SonicDE; offscreen and minimal processes have no X connection.
+    if (QX11Info::connection()) {
         m_x11Integration.reset(new X11Integration(this));
         m_x11Integration->init();
     }

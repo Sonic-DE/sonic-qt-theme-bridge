@@ -2,6 +2,10 @@
 
 Makes Qt apps fit seamlessly into SonicDE, with your theme, icons, fonts and file dialogs.
 
+## Unreleased
+
+- Previews of web pages and web archives in the file manager no longer crash in the background and show a crash dialog for every file.
+
 ## 6.8.2 (2026-11-10)
 
 - Modern apps' toolbars and menu bars now join the window's title bar as one surface, with the theme's opacity and blur, and follow changes to these settings straight away. Themes that don't use this look the same as before.
